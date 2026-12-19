@@ -17,6 +17,7 @@ export function barnatorja(emri) {
     harta: lidhjeHarteEVlefshme(b?.harta),
     adresa: b?.adresa || null,
     telefoni: b?.telefoni || null,
+    rezerva: b?.rezerva || null,
   };
 }
 

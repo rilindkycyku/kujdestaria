@@ -141,7 +141,8 @@
       "emri": "Riga-2",
       "harta": "https://maps.app.goo.gl/Xin4bv3N4aaWf3wg8?g_st=ac",
       "adresa": "Bob - përballë Viva Fresh Store",
-      "telefoni": ""
+      "telefoni": "",
+      "rezerva": "Riga"
     },
     {
       "emri": "Rigoni",
@@ -153,7 +154,8 @@
       "emri": "Rigoni-2",
       "harta": "https://maps.app.goo.gl/jXBwAbQb8n6U2f8z9",
       "adresa": "BK Center",
-      "telefoni": ""
+      "telefoni": "",
+      "rezerva": "Rigoni"
     }
   ],
   "rotacioni": [

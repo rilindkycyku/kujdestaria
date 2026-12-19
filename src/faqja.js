@@ -104,7 +104,7 @@ export function kreu() {
   return `
     <header class="kreu">
       ${shenjaEFaqes()}
-      <div>
+      <div class="kreu__teksti">
         <p class="kreu__komuna">Komuna e ${sig(orari.komunaGjinore)}</p>
         <h1 class="kreu__titull">Kujdestaria e barnatoreve</h1>
         <p class="kreu__meta">
@@ -300,6 +300,7 @@ export function seksioniIBarnatoreve(emriKujdestar = null, faza = null) {
       const meta = [
         b.adresa,
         `${net} ${net === 1 ? 'natë' : 'net'} për ${orari.projeksioni.gjatesiaECiklit} ditë`,
+        b.rezerva && `e mbyllur? provoni ${b.rezerva}`,
       ]
         .filter(Boolean)
         .join(' · ');

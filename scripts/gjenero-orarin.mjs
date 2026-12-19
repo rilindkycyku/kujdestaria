@@ -68,6 +68,9 @@ const ORARI_I_KUJDESTARISE = { prej: '22:00', deri: '08:00' };
  * `harta`: lidhje Google Maps. Pranohen vetëm `google.com/maps`, `maps.google.com`,
  * `maps.app.goo.gl` dhe `goo.gl/maps` — lidhjet e tjera nuk shfaqen.
  * `telefoni`: në formatin ndërkombëtar, p.sh. `+383 44 123 456`.
+ * `rezerva`: barnatorja ku drejtohen njerëzit kur kjo e gjen të mbyllur natën e vet.
+ *   Vlen vetëm në një drejtim — nga „-2" te e para — sipas vëzhgimit, jo sipas
+ *   dokumentit, prandaj faqja e thotë „provoni", jo „kujdestare është".
  */
 const BARNATORET = {
   Dielli: {
@@ -94,6 +97,7 @@ const BARNATORET = {
     harta: 'https://maps.app.goo.gl/Xin4bv3N4aaWf3wg8?g_st=ac',
     adresa: 'Bob - përballë Viva Fresh Store',
     telefoni: '',
+    rezerva: 'Riga',
   },
   Rigoni: {
     harta: 'https://maps.app.goo.gl/jXBwAbQb8n6U2f8z9',
@@ -104,6 +108,7 @@ const BARNATORET = {
     harta: 'https://maps.app.goo.gl/jXBwAbQb8n6U2f8z9',
     adresa: 'BK Center',
     telefoni: '',
+    rezerva: 'Rigoni',
   },
 };
 
@@ -266,6 +271,9 @@ for (const emri of new Set(ROTACIONI)) {
   }
 }
 for (const b of doc.barnatoret) {
+  if (b.rezerva && (b.rezerva === b.emri || !BARNATORET[b.rezerva])) {
+    throw new Error(`rezerva e "${b.emri}" ("${b.rezerva}") nuk është barnatore tjetër e njohur.`);
+  }
   if (b.harta && !HOSTE_TE_LEJUARA.some((h) => hostiI(b.harta) === h)) {
     console.warn(`kujdes: lidhja e hartës e "${b.emri}" nuk është Google Maps — nuk do të shfaqet.`);
   }

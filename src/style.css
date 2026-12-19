@@ -925,6 +925,34 @@ h3 {
   color: inherit;
 }
 
+/* Drejtimi te barnatorja tjetër kur kujdestarja gjendet e mbyllur. Ngjyra e
+   theksit, jo e projektimit: është ndihmë, jo paralajmërim për orarin. */
+.rezerva {
+  display: flex;
+  gap: 0.55rem;
+  margin: 1.15rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--rreze-2);
+  background: var(--theks-zbehte);
+  color: var(--teksti);
+  font-size: 0.9rem;
+}
+
+.rezerva .ikona {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--theks);
+}
+
+.rezerva p {
+  margin: 0;
+}
+
+.rezerva a {
+  color: var(--theks);
+  font-weight: 700;
+}
+
 /* ── Netët në vijim ─────────────────────────────────────────────────────── */
 
 .ardhshme__lista {
@@ -994,7 +1022,12 @@ h3 {
   color: var(--teksti-zbehte);
 }
 
+/* `position: relative` e bën shiritin bllokun përmbajtës të `.vetem-lexues`-ve të
+   viteve brenda butonave. Pa të, ata span-a absolutë i shpëtojnë `overflow`-it dhe
+   ulen te faqja aty ku do të rrinte butoni pa rrëshqitje — dhjetë muaj më djathtas —
+   dhe e zgjasin tërë faqen anash në telefon. */
 .muaj-shirit {
+  position: relative;
   display: flex;
   gap: 0.4rem;
   margin-bottom: 0.85rem;
@@ -1480,14 +1513,46 @@ h3 {
 /* ── Ekrane të ngushta ──────────────────────────────────────────────────── */
 
 @media (max-width: 30rem) {
-  /* Titulli e do tërë gjerësinë; shiriti i temës zbret në rreshtin e vet. */
+  /* Si kreu i një aplikacioni: shenja majtas dhe shiriti i temës djathtas në rreshtin
+     e parë, të qendruar njëri ndaj tjetrit; komuna dhe titulli poshtë me tërë
+     gjerësinë; etiketat në fund. Më parë tema rrinte krah komunës dhe titulli nuk
+     rreshtohej me asgjë. Mbështjellësi i tekstit bëhet `contents`, që pjesët e tij të
+     ulen drejt te rrjeta — radha e HTML-së, pra edhe e leximit, nuk ndryshon. */
   .kreu {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'marka . tema'
+      'komuna komuna komuna'
+      'titull titull titull'
+      'meta meta meta';
+    align-items: center;
+    row-gap: 0;
+  }
+
+  .kreu__teksti {
+    display: contents;
+  }
+
+  .marka {
+    grid-area: marka;
+    margin-top: 0;
+  }
+
+  .kreu__komuna {
+    grid-area: komuna;
+    margin-top: 1rem;
+  }
+
+  .kreu__titull {
+    grid-area: titull;
+  }
+
+  .kreu__meta {
+    grid-area: meta;
   }
 
   .tema {
-    grid-column: 1 / -1;
-    justify-self: end;
+    grid-area: tema;
   }
 
   /* „E mërkurë" → „Mër": data dhe emri i barnatores kanë përparësi mbi ditën. */

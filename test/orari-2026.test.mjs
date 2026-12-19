@@ -136,3 +136,20 @@ test('orari i rregullt dhe kujdestaria nuk mbivendosen', () => {
   assert.equal(iRregullt.deri, kujdestaria.prej, 'kujdestaria fillon kur mbaron orari i rregullt');
   assert.equal(kujdestaria.deri, iRregullt.prej, 'kujdestaria mbaron kur fillon orari i rregullt');
 });
+
+test('rezerva drejton vetëm nga „-2" te e para, dhe te një barnatore që ekziston', () => {
+  const emrat = new Set(orari.barnatoret.map((b) => b.emri));
+  const meRezerve = orari.barnatoret.filter((b) => b.rezerva);
+  assert.deepEqual(
+    meRezerve.map((b) => [b.emri, b.rezerva]),
+    [
+      ['Riga-2', 'Riga'],
+      ['Rigoni-2', 'Rigoni'],
+    ],
+  );
+  for (const b of meRezerve) {
+    assert.ok(emrat.has(b.rezerva), `${b.emri}: rezerva "${b.rezerva}" nuk ekziston`);
+    // Pa zinxhirë: rezerva vetë nuk drejton askund, që shënimi të mos dërgojë dy herë.
+    assert.equal(orari.barnatoret.find((x) => x.emri === b.rezerva).rezerva, undefined);
+  }
+});

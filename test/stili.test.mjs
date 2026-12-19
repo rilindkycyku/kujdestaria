@@ -54,3 +54,15 @@ test('asnjë kalim: as te CSS-i, as te SVG-të, as te favicon-i', () => {
   assert.doesNotMatch(shenjaEFaqes(), /url\(#/);
   assert.match(stili, /\.marka__fusha \{\s*fill: var\(--hapur\);/);
 });
+
+/* ── Rrëshqitja anash ──────────────────────────────────────────────────── */
+
+test('shiriti i muajve i mban brenda vetes span-at e fshehur të viteve', () => {
+  // `.vetem-lexues` është `position: absolute`. Nëse shiriti që rrëshqet nuk është
+  // i pozicionuar, ata span-a dalin nga `overflow`-i dhe e zgjasin faqen anash në
+  // telefon — 360px bëheshin 521px.
+  const rregulli = stili.match(/\n\.muaj-shirit \{([^}]*)\}/);
+  assert.ok(rregulli, 'mungon `.muaj-shirit`');
+  assert.match(rregulli[1], /position:\s*relative/);
+  assert.match(rregulli[1], /overflow-x:\s*auto/);
+});

@@ -145,6 +145,7 @@ function kartelaTani(sot, gjendja) {
       ${blokuIKohes(gjendja)}
       ${veprimet(b)}
     </div>
+    ${shenimiIRezerves(b)}
     ${mesazhiDheUdhezimet()}
     ${paralajmerimProjektimi(dita)}
   `;
@@ -243,6 +244,26 @@ function mesazhiDheUdhezimet() {
            </p>`
         : ''
     }
+  `;
+}
+
+/**
+ * Kur kujdestarja e natës gjendet e mbyllur, njerëzit drejtohen te një barnatore
+ * tjetër (Riga-2 → Riga, Rigoni-2 → Rigoni). Është vëzhgim, jo orar zyrtar, prandaj
+ * thuhet „provoni" — dhe harta e saj jepet aty, që të mos kërkohet në ora 02:00.
+ */
+function shenimiIRezerves(b) {
+  if (!b.rezerva) return '';
+  const r = barnatorja(b.rezerva);
+  const vendi = r.adresa ? ` — ${sig(r.adresa)}` : '';
+  const harta = r.harta
+    ? ` <a data-fokus="harta-rezerve" href="${sig(r.harta)}" target="_blank" rel="noopener noreferrer">Hape ${sig(r.emri)} në Maps</a>.`
+    : '';
+  return `
+    <div class="rezerva">
+      ${ikona('info')}
+      <p>Nëse ${sig(b.emri)} është e mbyllur, provoni <strong>${sig(r.emri)}</strong>${vendi}.${harta}</p>
+    </div>
   `;
 }
 
