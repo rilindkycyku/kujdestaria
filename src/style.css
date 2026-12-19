@@ -925,6 +925,11 @@ h3 {
   color: inherit;
 }
 
+/* Mbi tabelën e një muaji krejt të projektuar, në vend të shenjës te çdo rresht. */
+.paralajmerim--tabela {
+  margin: 0 0 0.85rem;
+}
+
 /* Drejtimi te barnatorja tjetër kur kujdestarja gjendet e mbyllur. Ngjyra e
    theksit, jo e projektimit: është ndihmë, jo paralajmërim për orarin. */
 .rezerva {
@@ -1205,6 +1210,10 @@ h3 {
 .shenja--projektim {
   background: var(--projektim-zbehte);
   color: var(--projektim);
+}
+
+.shenja__shkurt {
+  display: none;
 }
 
 /* ── Barnatoret ─────────────────────────────────────────────────────────── */
@@ -1570,12 +1579,42 @@ h3 {
 
   .tabela th,
   .tabela td {
-    padding-inline: 0.6rem;
+    padding-inline: 0.5rem;
+  }
+
+  /* „E projektuar" → „Proj.": në 320px shenja e plotë e shtynte tabelën 46px jashtë
+     kutisë. Teksti i plotë mbetet për lexuesit e ekranit; i shkurtri është
+     `aria-hidden`, që të mos lexohet dy herë. */
+  .shenja__plote {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .shenja--projektim {
+    position: relative;
+  }
+
+  .shenja__shkurt {
+    display: inline;
   }
 
   .veprimet .buton,
   .raporto .buton {
     flex: 1 1 auto;
+  }
+}
+
+/* Nën 22rem (telefonat 320px) as „Proj." nuk mjafton: data e mëngjesit hiqet, sepse
+   është gjithmonë dita pasardhëse dhe teksti mbi tabelë e thotë — „Një rresht është
+   një natë … deri në ora 08:00 të nesërmen". Kështu tabela nuk rrëshqet anash. */
+@media (max-width: 22rem) {
+  .qeliza-nata__deri {
+    display: none;
   }
 }
 

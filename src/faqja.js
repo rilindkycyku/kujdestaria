@@ -176,15 +176,35 @@ export function shpjegimiIOrarit() {
  * djathtë të lexohet pa u kthyer te e majta.
  */
 export function tabelatEMuajit(celesiIMuajit, nataNeFuqi = null, dyGjysma = false) {
-  if (!dyGjysma) return tabelaEMuajit(celesiIMuajit, nataNeFuqi);
-
   const muaji = muajt.find((m) => m.celes === celesiIMuajit) ?? muajt[0];
+  if (!dyGjysma) return `${projektimiIMuajit(muaji)}${tabelaEMuajit(celesiIMuajit, nataNeFuqi)}`;
+
   const mesi = Math.ceil(muaji.ditet.length / 2);
 
   return `
+    ${projektimiIMuajit(muaji)}
     <div class="tabela-dyshe">
       ${tabelaEMuajit(celesiIMuajit, nataNeFuqi, { nga: 0, deri: mesi })}
       ${tabelaEMuajit(celesiIMuajit, nataNeFuqi, { nga: mesi, deri: muaji.ditet.length })}
+    </div>
+  `;
+}
+
+/** A është muaji i tëri jashtë orarit të publikuar? */
+const iTeriIProjektuar = (muaji) => muaji.ditet.every((d) => !d.zyrtare);
+
+/**
+ * Kur muaji është i tëri i projektuar, kjo thuhet një herë mbi tabelë në vend të
+ * një shenje te çdo rresht: tridhjetë shenja të njëjta nuk thonë më shumë se një,
+ * dhe në telefon e shtynin tabelën jashtë ekranit. Te muajt e përzier shenja mbetet
+ * te rreshti, sepse aty dallon.
+ */
+function projektimiIMuajit(muaji) {
+  if (!iTeriIProjektuar(muaji)) return '';
+  return `
+    <div class="paralajmerim paralajmerim--tabela">
+      ${ikona('info')}
+      <p>Ky muaj nuk mbulohet nga orari i publikuar — të gjitha netët janë të projektuara.</p>
     </div>
   `;
 }
@@ -228,6 +248,8 @@ export function tabelaEMuajit(celesiIMuajit, nataNeFuqi = null, pjesa = null) {
   // `pjesa` jepet vetëm kur muaji ndahet më dysh (`tabelatEMuajit`); pa të,
   // tabela mbetet e tërë — dhe ashtu e do parandërtimi.
   const ditet = pjesa ? muaji.ditet.slice(pjesa.nga, pjesa.deri) : muaji.ditet;
+  // Muaji i tëri i projektuar e ka shënimin një herë mbi tabelë (`projektimiIMuajit`).
+  const shenjaTeRreshti = !iTeriIProjektuar(muaji);
 
   const rreshtat = ditet
     .map((dita) => {
@@ -251,7 +273,7 @@ export function tabelaEMuajit(celesiIMuajit, nataNeFuqi = null, pjesa = null) {
           <td class="qeliza-emri">${sig(dita.barnatorja)}</td>
           <td class="qeliza-shenja">
             ${tani ? '<span class="shenja shenja--tani">tani</span>' : ''}
-            ${dita.zyrtare ? '' : '<span class="shenja shenja--projektim">e projektuar</span>'}
+            ${dita.zyrtare || !shenjaTeRreshti ? '' : '<span class="shenja shenja--projektim"><span class="shenja__plote">e projektuar</span><span class="shenja__shkurt" aria-hidden="true">proj.</span></span>'}
           </td>
         </tr>
       `;
@@ -526,7 +548,7 @@ export function faqjaStatike() {
     .map(
       (m) => `
         <h3 class="titull-seksioni">${emriIMuajit(m.celes)}</h3>
-        ${tabelaEMuajit(m.celes)}
+        ${tabelatEMuajit(m.celes)}
       `,
     )
     .join('');
